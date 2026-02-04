@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>For My Julie 🩷</title>
 
-<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700&family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700&family=Poppins:wght@300;400;600&family=Great+Vibes&display=swap" rel="stylesheet">
 
 <style>
 
@@ -16,34 +16,39 @@ body {
     padding: 30px;
 }
 
-/* ---- FIXED NEON BABY PINK HEADER ---- */
+/* ---- AESTHETIC CURSIVE NEON HEADER ---- */
 
 h1 {
-    font-family: 'Playfair Display', serif;
-    font-size: 4em;
+    font-family: 'Great Vibes', cursive;
+    font-size: 4.4em;
     margin-top: 20px;
-    color: #ff8fd8;
+
+    color: #fff5fb;
 
     text-shadow: 
-        0 0 10px #ff8fd8,
-        0 0 20px #ff6ec7,
-        0 0 30px #ff4db8;
+        0 0 8px #ffd6ec,
+        0 0 16px #ffb3d9,
+        0 0 24px #ff80bf,
+        0 0 32px #ff4da6;
 
-    animation: neonGlow 2s infinite alternate ease-in-out;
+    letter-spacing: 2px;
+
+    animation: softNeon 2s infinite alternate ease-in-out;
 }
 
-@keyframes neonGlow {
+@keyframes softNeon {
     from {
         text-shadow: 
-        0 0 10px #ff8fd8,
-        0 0 20px #ff6ec7,
-        0 0 30px #ff4db8;
+        0 0 8px #ffe6f2,
+        0 0 16px #ffb3d9,
+        0 0 24px #ff80bf;
     }
     to {
         text-shadow: 
-        0 0 15px #ffb3e6,
-        0 0 25px #ff99dd,
-        0 0 35px #ff66cc;
+        0 0 12px #ffffff,
+        0 0 20px #ffcce6,
+        0 0 30px #ff99cc,
+        0 0 40px #ff66b3;
     }
 }
 
@@ -77,6 +82,19 @@ h2 {
     max-height: 6000px;
     opacity: 1;
 }
+
+/* ---- BUTTON HOVER POP EFFECT (NEW) ---- */
+
+button {
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+button:hover {
+    transform: scale(1.08);
+    box-shadow: 0 10px 20px rgba(0,0,0,0.2);
+}
+
+/* TOGGLE BUTTON */
 
 #toggleButton {
     background: linear-gradient(135deg, #ff4da6, #ff007f);
@@ -124,6 +142,8 @@ audio {
     margin-top: 25px;
 }
 
+/* ---- PHOTO HOVER POP EFFECT (NEW) ---- */
+
 .tilted-gallery img {
     width: 220px;
     height: 220px;
@@ -131,6 +151,13 @@ audio {
     border-radius: 25px;
     border: 6px solid white;
     box-shadow: 0 10px 20px rgba(0,0,0,0.2);
+
+    transition: transform 0.25s ease, box-shadow 0.25s ease;
+}
+
+.tilted-gallery img:hover {
+    transform: scale(1.12) rotate(0deg);
+    box-shadow: 0 15px 30px rgba(0,0,0,0.3);
 }
 
 .img1 { transform: rotate(-5deg); }
@@ -161,14 +188,21 @@ audio {
     color: white;
 }
 
+/* SMOOTH NO BUTTON */
+
 .no {
     background: #ffb6c1;
     color: white;
     position: relative;
+
+    transition: all 0.2s ease-out, transform 0.1s ease;
+
     z-index: 9999;
 }
 
-/* RESPONSE & FUNNY MESSAGE */
+.no:active {
+    transform: scale(0.9);
+}
 
 #response {
     margin-top: 25px;
@@ -218,20 +252,12 @@ Being far away from you is hard, but loving you is the easiest thing I have ever
 </p>
 
 <p>
-I dream about the day we won’t need phone screens anymore,  
-the day I can hold your hand instead of just imagining it.
-</p>
-
-<p>
-Thank you for choosing me and loving me the way you do.  
-I promise to always care for you and annoy you forever 🥹🫶
+I dream about the day we won’t need phone screens anymore.
 </p>
 
 <p>
 You will always be my cutest little TukTuk 🛺 and my favorite ride in life 🤌🩷
 </p>
-
-<!-- VOICE MESSAGE -->
 
 <div class="voice-section">
     <h2>💌 A Special Message For You</h2>
@@ -244,8 +270,6 @@ You will always be my cutest little TukTuk 🛺 and my favorite ride in life �
         <source src="voice.mp3" type="audio/mpeg">
     </audio>
 </div>
-
-<!-- PHOTO GALLERY -->
 
 <div style="margin-top:30px; font-size:1.4em; text-align:center;">
 Here are some of my favorite photos of yours 🤌🫶
@@ -282,21 +306,17 @@ Forever yours,<br>
 <script>
 
 function openLetter() {
-    var letter = document.getElementById("letter");
-    letter.classList.toggle("open");
+    document.getElementById("letter").classList.toggle("open");
 }
 
 function playVoice() {
-    var audio = document.getElementById("voiceAudio");
-    audio.play();
+    document.getElementById("voiceAudio").play();
 }
 
 function yes() {
     document.getElementById("response").innerHTML =
     "YAYYYY! My TukTuk said YES! 🥹💖 Best Valentine everrrr!";
 }
-
-/* FUNNY DIALOGUES */
 
 let clickCount = 0;
 
@@ -311,17 +331,20 @@ const funnyTexts = [
 ];
 
 function no() {
-    var noButton = document.querySelector(".no");
+    var btn = document.querySelector(".no");
 
-    var maxX = window.innerWidth - 180;
-    var maxY = window.innerHeight * 0.8;
+    var maxX = window.innerWidth - 200;
+    var maxY = window.innerHeight - 120;
 
     var x = Math.random() * maxX;
     var y = Math.random() * maxY;
 
-    noButton.style.position = "fixed";
-    noButton.style.left = x + "px";
-    noButton.style.top = y + "px";
+    btn.style.position = "fixed";
+    btn.style.left = x + "px";
+    btn.style.top = y + "px";
+
+    btn.style.transform = "scale(1.1)";
+    setTimeout(() => btn.style.transform = "scale(1)", 120);
 
     document.getElementById("funnyMessage").innerHTML =
         funnyTexts[clickCount % funnyTexts.length];
